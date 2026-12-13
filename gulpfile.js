@@ -10,21 +10,19 @@ var paths = {
 };
 
 let gulp = require('gulp');
-let sourcemaps = require('gulp-sourcemaps');
-let sass = require('gulp-sass');
+const sass = require('gulp-sass')(require('sass'));
 let rename = require('gulp-rename');
 let postcss = require('gulp-postcss');
 let autoprefixer = require('autoprefixer');
 let cssnano = require('cssnano');
 let browserSync = require('browser-sync').create();
 var uglify = require('gulp-uglify');
-var eslint = require('gulp-eslint');
+var eslint = require('gulp-eslint-new');
 
 function styles(done) {
     return (
         gulp
-            .src(paths.styles.src)
-            .pipe(sourcemaps.init())
+            .src(paths.styles.src, { sourcemaps: true })
 
             .pipe(sass({
                 outputStyle: 'expanded'
@@ -38,8 +36,7 @@ function styles(done) {
             .pipe(postcss([autoprefixer(), cssnano()]))
             .pipe(rename({ suffix: '.min' }))
 
-            .pipe(sourcemaps.write('.'))
-            .pipe(gulp.dest(paths.styles.dest))
+            .pipe(gulp.dest(paths.styles.dest, { sourcemaps: '.' }))
 
             .pipe(browserSync.stream())
     );
@@ -50,14 +47,14 @@ exports.styles = styles;
 function scripts(done) {
     return (
         gulp
-            .src(paths.scripts.src)
-            .pipe(sourcemaps.init())
+            .src(paths.scripts.src, { sourcemaps: true })
 
             .pipe(eslint({
-                'rules':{
+                overrideConfigFile: true,
+                overrideConfig: { languageOptions: { sourceType: 'script' }, rules: {
                     'quotes': [1, 'single'],
                     'semi': [1, 'always']
-                }
+                } }
             }))
             .pipe(eslint.format())
             .pipe(eslint.failAfterError())
@@ -66,8 +63,7 @@ function scripts(done) {
     		.pipe( uglify() )
             .pipe(rename({ suffix: '.min' }))
 
-            .pipe(sourcemaps.write('.'))
-    		.pipe( gulp.dest(paths.scripts.dest) )
+    		.pipe( gulp.dest(paths.scripts.dest, { sourcemaps: '.' }) )
 
             .pipe(browserSync.stream())
     );

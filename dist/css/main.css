@@ -17,11 +17,9 @@
   box-shadow: 0.6rem 0.6rem 0 rgba(0, 0, 0, 0.2);
   z-index: 999;
 }
-
 .wrapper .group {
-  margin-bottom: .6rem;
+  margin-bottom: 0.6rem;
 }
-
 .wrapper input {
   display: block;
 }
@@ -30,7 +28,6 @@ svg {
   enable-background: new 0 0 2560 1600;
   background-color: #eee;
 }
-
 svg rect {
   fill: rgba(255, 0, 0, 0.5);
 }
